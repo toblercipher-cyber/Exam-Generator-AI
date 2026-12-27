@@ -23,7 +23,7 @@ class CLODistributionItem(BaseModel):
     plo: str | None = None  # Required for Lab; older Theory blueprints may have none
     marks: int = Field(gt=0)
     question_structure: list[str] = Field(examples=[["Q1a:4", "Q1b:3", "Q1c:4"]])
-    topic_hint: str | None = None  # Keyword anchor for per-CLO search
+    topic_hint: str | None = None  # Older formats only: used when the teacher's prompt names no topic
 
     def subparts(self) -> list[SubpartSpec]:
         out: list[SubpartSpec] = []
@@ -72,11 +72,9 @@ class ExamBlueprint(BaseModel):
 
 # --- Agent 1: Reader output ---
 class ExtractedFact(BaseModel):
-    clo: str
+    chunk_id: int = Field(description="Number of the chunk this comes from.")
     kind: Literal["fact", "definition", "formula", "lab_step", "example"]
     content: str
-    source_pdf: str
-    page_number: int
     exact_quote: str = Field(description="Verbatim span copied character-for-character from the chunk.")
 
 
@@ -84,12 +82,24 @@ class ReaderOutput(BaseModel):
     facts: list[ExtractedFact]
 
 
-# --- Agent 2: Writer output (exam + rubrics) ---
+# --- Agent 2: Writer output ---
 class RubricCriterion(BaseModel):
     criterion: str
     marks: int
 
 
+class DraftSubpart(BaseModel):
+    subpart_id: str
+    fact_id: int = Field(description="Number of the verified fact this question is based on.")
+    question_text: str
+    rubric: list[RubricCriterion]
+
+
+class DraftPaper(BaseModel):
+    subparts: list[DraftSubpart]
+
+
+# --- Final paper: Writer's text plus marks, CLOs and evidence added by code ---
 class SubpartItem(BaseModel):
     subpart_id: str
     clo: str
@@ -100,11 +110,6 @@ class SubpartItem(BaseModel):
     source_pdf: str
     page_number: int
     exact_quote: str
-
-    @field_validator("plo", mode="before")
-    @classmethod
-    def _blank_plo(cls, v: object) -> object:
-        return None if isinstance(v, str) and v.strip().lower() in {"", "none", "null", "n/a"} else v
 
 
 class QuestionBlock(BaseModel):
@@ -125,7 +130,7 @@ class HarnessVerdict(BaseModel):
     issues: list[str] = Field(default_factory=list)
 
 
-class RewrittenQueries(BaseModel):
+class SearchQueries(BaseModel):
     queries: list[str]
 
 

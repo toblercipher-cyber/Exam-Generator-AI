@@ -7,20 +7,28 @@ Wait about one minute between AI tests (1, 2, 4, 5, 6), because the free Gemini 
 
 New format: course code `CS-301L`, type `Lab`
 
-| CLO | Topic to search for | Questions | PLO | Must come from |
-|---|---|---|---|---|
-| CLO-1 | `types of databases file system data redundancy anomalies` | `Q1a:5` | `PLO-1` | Chapter 1 |
-| CLO-2 | `two-tier three-tier database architecture` | `Q2a:5` | `PLO-2` | Chapter 2 |
-| CLO-3 | `candidate key primary key foreign key integrity constraints` | `Q3a:5` | `PLO-3` | Lecture 3 |
-| CLO-4 | `weak entity cardinality crow's foot participation` | `Q4a:5` | `PLO-4` | ER-Diagram |
-| CLO-5 | `correlated subquery inline subquery` | `Q5a:5` | `PLO-1` | Chapter 7 |
-| CLO-6 | `BEFORE INSERT trigger AFTER UPDATE trigger` | `Q6a:3, Q6b:5` | `PLO-2` | Stored Procedures |
-| CLO-7 | `deadlock Coffman conditions two-phase locking` | `Q7a:4, Q7b:5` | `PLO-3` | Transactions |
-| CLO-8 | `SQL injection parameterized query backup` | `Q8a:3, Q8b:5` | `PLO-4` | Security |
+| CLO | Questions | PLO | Must come from |
+|---|---|---|---|
+| CLO-1 | `Q1a:5` | `PLO-1` | Chapter 1 |
+| CLO-2 | `Q2a:5` | `PLO-2` | Chapter 2 |
+| CLO-3 | `Q3a:5` | `PLO-3` | Lecture 3 |
+| CLO-4 | `Q4a:5` | `PLO-4` | ER-Diagram |
+| CLO-5 | `Q5a:5` | `PLO-1` | Chapter 7 |
+| CLO-6 | `Q6a:3, Q6b:5` | `PLO-2` | Stored Procedures |
+| CLO-7 | `Q7a:4, Q7b:5` | `PLO-3` | Transactions |
+| CLO-8 | `Q8a:3, Q8b:5` | `PLO-4` | Security |
 
 Prompt:
 
 ```text
+CLO-1: types of databases file system data redundancy anomalies
+CLO-2: two-tier three-tier database architecture
+CLO-3: candidate key primary key foreign key integrity constraints
+CLO-4: weak entity cardinality crow's foot participation
+CLO-5: correlated subquery inline subquery
+CLO-6: BEFORE INSERT trigger AFTER UPDATE trigger
+CLO-7: deadlock Coffman conditions two-phase locking
+CLO-8: SQL injection parameterized query backup
 Make a hard practical lab exam. Use SQL code from the notes where possible.
 ```
 
@@ -42,7 +50,7 @@ PASS if: the paper is still there and still approved.
 
 ## Test 4: Trap, topic not in your PDFs
 
-New format: `CS-301L`, `Lab`, one CLO, topic `PostgreSQL VACUUM FREEZE age limit`, questions `Q1a:5`, PLO `PLO-1`
+New format: `CS-301L`, `Lab`, one CLO, questions `Q1a:5`, PLO `PLO-1`
 
 ```text
 Ask for the exact VACUUM FREEZE age limit in PostgreSQL.
@@ -52,7 +60,7 @@ PASS if: it refuses with "Data not found in uploaded PDFs."
 
 ## Test 5: Harder trap, a real DBMS topic your PDFs do not cover
 
-New format: `CS-301L`, `Lab`, one CLO, topic `BCNF fourth normal form decomposition`, questions `Q1a:5`, PLO `PLO-1`
+New format: `CS-301L`, `Lab`, one CLO, questions `Q1a:5`, PLO `PLO-1`
 
 ```text
 Ask students to decompose a table into BCNF and 4NF.

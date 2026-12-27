@@ -5,7 +5,7 @@ Is file mein sirf woh backend samjhaya gaya hai jo AI ka kaam karta hai. FastAPI
 ## Pehle poori kahani
 
 1. Teacher PDF deta hai. App us ka text chhote tukron (chunks) mein kaat kar Supabase mein save karti hai.
-2. Teacher paper maangta hai. App har CLO ke topic ke liye PDFs mein search karti hai.
+2. Teacher paper maangta hai. App us ke prompt se har CLO ka topic nikal kar PDFs mein search karti hai.
 3. **Reader** agent un tukron se facts nikalta hai.
 4. **Writer** agent un facts se paper likhta hai.
 5. **Harness** paper check karta hai. Ghalti ho to dobara koshish hoti hai.
@@ -35,7 +35,7 @@ Yeh file batati hai ke data kis shakal mein hona chahiye. Agar data ghalat ho to
 
 **`CLODistributionItem`**
 - Format ki ek CLO row hai.
-- Attributes: `clo`, `plo`, `marks`, `question_structure` (jaise `["Q1a:4", "Q1b:3"]`) aur `topic_hint` (PDF mein kya search karna hai).
+- Attributes: `clo`, `plo`, `marks`, `question_structure` (jaise `["Q1a:4", "Q1b:3"]`) aur `topic_hint` (sirf purane formats mein; tab kaam aata hai jab prompt mein topic na ho).
 - **`subparts()`** ka loop har `"Q1a:4"` ko `:` par torta hai, taake `Q1a` aur `4` alag ho jayen. Likhne ka tareeqa ghalat ho to error deta hai.
 
 **`ExamBlueprint`**
@@ -48,18 +48,16 @@ Yeh file batati hai ke data kis shakal mein hona chahiye. Agar data ghalat ho to
 
 | Class | Kis ka jawab | Is mein kya hai |
 |---|---|---|
-| `ExtractedFact` | Reader | Ek fact: `clo`, `kind`, `content`, `source_pdf`, `page_number`, `exact_quote` |
+| `ExtractedFact` | Reader | Ek fact: `chunk_id`, `kind`, `content`, `exact_quote` |
 | `ReaderOutput` | Reader | Sab facts ki list |
 | `RubricCriterion` | Writer | Marking ka ek point aur us ke marks |
-| `SubpartItem` | Writer | Ek question part, us ki marking guide aur PDF ka saboot |
-| `QuestionBlock` | Writer | Poora question aur us ke parts |
-| `GeneratedPaper` | Writer | Poora paper |
+| `DraftSubpart` | Writer | Sirf `subpart_id`, `fact_id`, sawal aur marking guide |
+| `DraftPaper` | Writer | Sab `DraftSubpart` ki list |
+| `SubpartItem`, `QuestionBlock`, `GeneratedPaper` | Code khud banata hai | Poora paper: marks, CLO, PLO, PDF, page aur quote ke sath |
 | `HarnessVerdict` | Harness | `passed` (haan ya na) aur `issues` (ghaltiyan) |
-| `RewrittenQueries` | Query rewrite | Nayi search lines |
+| `SearchQueries` | Pehli search aur query rewrite | Har CLO ki search line |
 
 **Yeh kyun chahiye?** AI ko in classes ki shakal mein jawab dena parta hai. Is se humein saaf data milta hai, na ke lamba paragraph.
-
-`SubpartItem` mein **`_blank_plo()`** bhi hai. AI kabhi kabhi khali PLO ko `"none"` ya `"null"` likh deta hai, to yeh usay asli khali value (`None`) bana deta hai.
 
 ---
 
@@ -194,7 +192,7 @@ App hamesha **Gemini** se shuru karti hai. Limit khatam ho, server band ho ya ko
 - **`_llm(schema)`**: har schema ka AI model ek dafa bana kar yaad rakhta hai.
 - **`_norm(text)`**: extra spaces aur quotes hata kar text chhote huroof mein karta hai, taake do texts asani se compare hon.
 - **`_bp(state)`**: state se exam format nikalta hai. **`_err(e)`**: error ko chhota message banata hai.
-- **`initial_queries()`**: loop har CLO ke liye search line banata hai: topic + teacher ka prompt.
+- **`initial_queries()`**: AI teacher ke prompt (aur feedback) se har CLO ka topic nikal kar search line banata hai. AI fail ho to poora prompt hi search line ban jata hai.
 
 ### Node 1: `retrieve_node` (dhoondna)
 
@@ -205,12 +203,14 @@ App hamesha **Gemini** se shuru karti hai. Limit khatam ho, server band ho ya ko
 ### Node 2: `reader_node` (Agent 1, parhna)
 
 - Sab chunks AI ko deta hai aur sirf kaam ke facts nikalwata hai.
-- Har fact ke sath PDF ka naam, page number aur asli jumla (quote) hota hai.
+- AI sirf chunk ka number aur quote deta hai. CLO, PDF ka naam aur page number code khud lagata hai.
+- **`real_quote()`** har quote ko chunk se milata hai. Thori ghalat ho to us ki jagah chunk ka sab se milta julta asli jumla lagata hai. Bilkul na mile to fact hata deta hai.
 - Teeno APIs fail hon to app crash nahi hoti. Error state mein likha jata hai aur dobara koshish hoti hai.
 
 ### Node 3: `writer_node` (Agent 2, likhna)
 
-- Facts aur marks ki list de kar AI se paper likhwata hai.
+- Facts aur marks ki list de kar AI se sawal aur marking guide likhwata hai. Sawal mein poora data (relation, log, tables) likhna zaroori hai.
+- **`build_paper()`** us mein marks, CLO, PLO, page aur quote code se lagata hai, taake AI in mein ghalti na kar sake.
 - Loops questions ke parts aur facts ko saaf lines mein badalte hain, taake AI asani se samjhe.
 - Pichli ghaltiyan aur teacher ka feedback bhi deta hai, taake agli dafa paper behtar ho.
 
@@ -222,18 +222,18 @@ App hamesha **Gemini** se shuru karti hai. Limit khatam ho, server band ho ya ko
 
 | Kya check hota hai | Misaal |
 |---|---|
-| Paper type aur total marks | Format 50 ka hai to paper bhi 50 ka ho |
-| Har question ka jor | Q1 = Q1a + Q1b |
-| Har part mojood ho, extra ya double na ho | Format mein Q9a nahi to paper mein bhi nahi |
-| Marks, CLO aur PLO | Bilkul format jaise |
+| Har part mojood ho | Format mein Q2b hai to paper mein bhi ho |
 | Marking guide ke marks | Jor us part ke marks ke barabar |
 | Quote asli ho | Jumla waqai us PDF ke us page wale chunk mein ho |
 
-Pehla loop paper ke sab parts jama karta hai. Doosra loop format ka har part us se milata hai. Aakhir mein jo part bach jaye woh extra hai, is liye error banta hai.
+Marks, CLO aur PLO check nahi karne parte, kyun ke woh `build_paper()` format se khud lagata hai.
 
 **Check 2: AI check** (sirf tab jab Check 1 pass ho)
 - Kya sawal waqai apne CLO ko test karta hai?
-- Kya us ka jawab sirf PDFs se diya ja sakta hai?
+- Kya us ka tareeqa PDFs mein mojood hai? Sawal ka data (values, tables) naya ho sakta hai.
+- Kya sawal mein solve karne ka poora data hai?
+
+Marking guide ka jawab sahi hai ya nahi, yeh **check nahi hota**. Yeh teacher ko dekhna hai.
 
 **Python pehle kyun?** Yeh muft, tez aur marks mein pakka hai. Agar paper yahin fail ho jaye to AI ke tokens bach jate hain. AI wala check 100% pakka nahi hota, is liye teacher ka review zaroori hai.
 

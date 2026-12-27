@@ -130,7 +130,7 @@ Use the two commands in [Quick start](#quick-start-already-set-up).
 
 1. Upload 1 to 10 PDFs for a course. Samples are in `test-pdfs/`.
 2. Choose or create an exam format with the same course code and paper type.
-3. Describe the paper you want and generate it.
+3. Name the topic for each CLO and the difficulty, like `CLO-1: normalization, CLO-2: joins, medium`, and generate the paper.
 4. Approve the paper, or type what should change to get a new version.
 5. Print an approved paper or save it as a PDF.
 

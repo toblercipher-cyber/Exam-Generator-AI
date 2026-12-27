@@ -11,14 +11,14 @@ Upload each PDF only once, into the matching format. Uploading twice stores a se
 
 New format: course code `DBMS-301`, paper type `Theory`
 
-| CLO | Topic to search for | Questions | PLO |
-|---|---|---|---|
-| CLO-1 | `transaction ACID properties` | `Q1a:4, Q1b:3` | leave empty |
-| CLO-2 | `third normal form transitive dependency` | `Q2a:8` | leave empty |
+| CLO | Questions | PLO |
+|---|---|---|
+| CLO-1 | `Q1a:4, Q1b:3` | leave empty |
+| CLO-2 | `Q2a:8` | leave empty |
 
 Upload: `05_Theory_Normalization.pdf` and `06_Theory_Transactions_and_Concurrency.pdf`
 
-Message: `Make a medium difficulty paper on ACID properties and third normal form`
+Message: `CLO-1: ACID properties, CLO-2: third normal form. Medium difficulty`
 
 Where the questions should come from:
 
@@ -37,16 +37,16 @@ Expect: Version 2 with different questions, and Version 1 marked as replaced. Th
 
 New format: course code `DBMS-301`, paper type `Theory`
 
-| CLO | Topic to search for | Questions | PLO |
-|---|---|---|---|
-| CLO-1 | `three-schema architecture data independence` | `Q1a:4, Q1b:3, Q1c:4` | leave empty |
-| CLO-2 | `weak entity cardinality participation` | `Q2a:3, Q2b:4` | leave empty |
-| CLO-3 | `functional dependency candidate key` | `Q3a:3, Q4a:8` | leave empty |
-| CLO-4 | `two-phase locking deadlock` | `Q4b:8, Q4c:8` | leave empty |
+| CLO | Questions | PLO |
+|---|---|---|
+| CLO-1 | `Q1a:4, Q1b:3, Q1c:4` | leave empty |
+| CLO-2 | `Q2a:3, Q2b:4` | leave empty |
+| CLO-3 | `Q3a:3, Q4a:8` | leave empty |
+| CLO-4 | `Q4b:8, Q4c:8` | leave empty |
 
 Upload the other Theory files: 01, 02, 03, 04 and 07. Files 05 and 06 are already there from Test 1.
 
-Message: `Make a balanced final exam covering all four CLOs`
+Message: `CLO-1: three-schema architecture and data independence, CLO-2: weak entities, cardinality and participation, CLO-3: functional dependencies and candidate keys, CLO-4: two-phase locking and deadlock. Make a balanced final exam`
 
 | Question | PDF | Likely pages |
 |---|---|---|
@@ -59,16 +59,16 @@ Message: `Make a balanced final exam covering all four CLOs`
 
 New format: course code `DBMS-301L`, paper type `Lab`
 
-| CLO | Topic to search for | Questions | PLO |
-|---|---|---|---|
-| CLO-1 | `create table constraints foreign key` | `Q1a:4, Q1b:3, Q1c:4` | `PLO-1` |
-| CLO-2 | `left join right join` | `Q2a:7` | `PLO-2` |
-| CLO-3 | `correlated subquery EXISTS` | `Q2b:8, Q3a:3` | `PLO-3` |
-| CLO-4 | `trigger stored procedure` | `Q3b:8, Q3c:8` | `PLO-4` |
+| CLO | Questions | PLO |
+|---|---|---|
+| CLO-1 | `Q1a:4, Q1b:3, Q1c:4` | `PLO-1` |
+| CLO-2 | `Q2a:7` | `PLO-2` |
+| CLO-3 | `Q2b:8, Q3a:3` | `PLO-3` |
+| CLO-4 | `Q3b:8, Q3c:8` | `PLO-4` |
 
 Upload: 08, 09 and 10
 
-Message: `Make a practical lab exam with SQL tasks`
+Message: `CLO-1: create table, constraints and foreign keys, CLO-2: left and right joins, CLO-3: correlated subqueries and EXISTS, CLO-4: triggers and stored procedures. Make a practical lab exam with SQL tasks`
 
 | Question | PDF | Likely pages |
 |---|---|---|
@@ -81,9 +81,9 @@ Message: `Make a practical lab exam with SQL tasks`
 
 New format: course code `DBMS-301`, paper type `Theory`
 
-| CLO | Topic to search for | Questions | PLO |
-|---|---|---|---|
-| CLO-1 | `photosynthesis in plants` | `Q1a:5` | leave empty |
+| CLO | Questions | PLO |
+|---|---|---|
+| CLO-1 | `Q1a:5` | leave empty |
 
 Message: `Ask about photosynthesis in plants`
 

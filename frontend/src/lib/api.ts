@@ -7,7 +7,6 @@ export interface CloItem {
   plo: string | null;
   marks: number;
   question_structure: string[];
-  topic_hint?: string | null;
 }
 
 export interface NewBlueprint {

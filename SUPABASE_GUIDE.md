@@ -149,20 +149,3 @@ Hamare paas yeh cheezein hain:
 | Do embedding models | Haan: Gemini, aur backup mein local |
 | Har CLO ki alag search | Haan |
 | Multimodal (tasveerein) | Nahi |
-
----
-
-## 9. Ek kami jo test mein mili
-
-App search mein topic ke sath teacher ka poora prompt bhi jor deti hai. Keyword search tab hi natija deti hai jab **sab** alfaaz ek hi chunk mein hon. Is liye prompt jurte hi keyword search khali ho jati hai:
-
-| Topic | Sirf topic | Topic + prompt |
-|---|---|---|
-| trigger | 10 chunks | 0 |
-| deadlock prevention | 5 chunks | 0 |
-| correlated subquery | 2 chunks | 0 |
-
-Test wala prompt: `Make a hard, scenario-based lab exam.`
-
-**Matlab:** aise waqt sirf semantic search kaam karti hai, hybrid ka poora faida nahi milta.
-**Hal:** search sirf CLO ke topic se ho. Teacher ka prompt AI ko paper likhte waqt phir bhi milega.

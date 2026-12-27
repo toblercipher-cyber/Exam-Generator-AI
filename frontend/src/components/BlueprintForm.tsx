@@ -2,8 +2,8 @@ import { useState, type FormEvent } from "react";
 import { createBlueprint, type PaperType } from "@/lib/api";
 import { Icon } from "./Icon";
 
-interface Row { plo: string; topic: string; questions: string }
-const emptyRow = (): Row => ({ plo: "", topic: "", questions: "" });
+interface Row { plo: string; questions: string }
+const emptyRow = (): Row => ({ plo: "", questions: "" });
 
 const split = (text: string) => text.split(",").map((s) => s.replace(/\s/g, "")).filter(Boolean);
 const rowMarks = (r: Row) => split(r.questions).reduce((sum, q) => sum + (Number(q.split(":")[1]) || 0), 0);
@@ -36,7 +36,6 @@ export function BlueprintForm({ onCreated, onCancel }: { onCreated: (id: string)
           plo: r.plo.trim() || null,
           marks: rowMarks(r),
           question_structure: split(r.questions),
-          topic_hint: r.topic.trim() || null,
         })),
       });
       onCreated(res.blueprint_id);
@@ -49,7 +48,7 @@ export function BlueprintForm({ onCreated, onCancel }: { onCreated: (id: string)
   return (
     <form className="blueprint-form" onSubmit={submit}>
       <h1>New exam format</h1>
-      <p className="hint">Set the course and how marks are split across its CLOs and PLOs. Write each question as number, part and marks, like Q1a:4.</p>
+      <p className="hint">Set the course and how marks are split across its CLOs and PLOs. Write each question as number, part and marks, like Q1a:4. You'll name the topics in your message.</p>
       <div className="fields">
         <label>Course code<input required value={course} onChange={(e) => setCourse(e.target.value)} placeholder="e.g. CS-301" /></label>
         <label>Paper type
@@ -64,7 +63,6 @@ export function BlueprintForm({ onCreated, onCancel }: { onCreated: (id: string)
         <fieldset key={i}>
           <legend>CLO-{i + 1}<span className="marks">{rowMarks(r)} marks</span></legend>
           <div className="fields">
-            <label>Topic to search for<input required value={r.topic} onChange={(e) => edit(i, { topic: e.target.value })} placeholder="e.g. stacks and queues" /></label>
             <label>Questions<input required value={r.questions} onChange={(e) => edit(i, { questions: e.target.value })} placeholder="e.g. Q1a:4, Q1b:3" /></label>
             <label className="short">{type === "Lab" ? "PLO" : "PLO (optional)"}<input required={type === "Lab"} pattern=".*\S.*" title="Enter a PLO, like PLO-1" value={r.plo} onChange={(e) => edit(i, { plo: e.target.value })} placeholder="e.g. PLO-1" /></label>
             {rows.length > 1 && (

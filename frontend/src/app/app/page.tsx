@@ -261,7 +261,7 @@ export default function Home() {
                     <h1>{docs.length ? "What should this exam cover?" : "Start with your course PDFs"}</h1>
                     <p>
                       {docs.length
-                        ? `Name the topics and the difficulty. I'll write a ${blueprint.total_marks}-mark ${blueprint.paper_type} paper with a marking guide, using only your PDFs.`
+                        ? `Name the topic for each CLO and the difficulty, like "CLO-1: normalization, CLO-2: joins, medium". I'll write a ${blueprint.total_marks}-mark ${blueprint.paper_type} paper with a marking guide, using only your PDFs.`
                         : `Attach notes or slides for ${blueprint.course_code}. Every question will come from them. Scanned PDFs won't work, because their text can't be read.`}
                     </p>
                     {!docs.length && <button className="btn primary" disabled={busy} onClick={() => picker.current?.click()}>Attach PDFs</button>}
