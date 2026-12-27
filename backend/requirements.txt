@@ -1,0 +1,24 @@
+# Web Framework & Server
+fastapi>=0.168.4                   # Verified PyPI (Dec 21, 2026)
+uvicorn[standard]>=0.58.0          # Verified PyPI (Dec 16, 2026)
+python-multipart                   # Exact Dec 2026 version unverified; pin via pip/uv
+pydantic                           # Exact Dec 2026 version unverified; pin via pip/uv
+python-dotenv>=1.2.4               # Verified PyPI (Oct 1, 2026)
+
+# LangChain & LangGraph Core
+langchain                          # Exact Dec 2026 version unverified; pin via pip/uv
+langchain-core                     # Exact Dec 2026 version unverified; pin via pip/uv
+langchain-text-splitters           # Exact Dec 2026 version unverified; pin via pip/uv
+langgraph>=1.3.6                   # Verified PyPI (Dec 22, 2026)
+langgraph-checkpoint-postgres>=3.3.0  # Verified PyPI (Dec 10, 2026)
+psycopg[binary,pool]               # Exact Dec 2026 version unverified; pin via pip/uv
+
+# LLM & Embedding Providers (3-Layer Cloud Fallback + Gemini Embeddings)
+langchain-google-genai>=4.2.4      # Consolidated google-genai SDK line (4.0.0+)
+fastembed>=0.10.0                   # Local backup embeddings (no API limits)
+langchain-groq                     # Exact Dec 2026 version unverified; pin via pip/uv
+langchain-openai                   # Exact Dec 2026 version unverified; pin via pip/uv
+
+# Database & PDF Processing
+supabase>=2.34.3                   # Verified PyPI (Dec 17, 2026)
+pypdf                              # Exact Dec 2026 version unverified; pin via pip/uv
