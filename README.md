@@ -1,8 +1,58 @@
 # AI Exam Paper Generator
 
-Upload course PDFs, define an exam format (marks, CLOs, PLOs), and get a Theory or Lab paper with grading rubrics. Every question is based on the uploaded PDFs, and a teacher approves the paper or asks for changes.
+Upload course PDFs, set an exam format, and get a Theory or Lab paper with a marking guide. Every question comes from your PDFs, and the teacher makes the final decision.
 
-**Stack:** Next.js, FastAPI, LangGraph, Supabase (Postgres + pgvector), and Gemini with Groq and OpenRouter as backups.
+## The problem
+
+Making an exam paper by hand takes time. Each paper must match the right marks, CLOs (course goals) and PLOs (degree goals). A normal AI chatbot is faster, but it:
+
+- **Makes things up:** it adds facts that are not in the course PDFs.
+- **Mixes topics:** it forgets content or mixes Theory with Lab.
+- **Breaks the format:** the marks, CLOs and PLOs come out wrong.
+
+## Our solution
+
+Three AI agents work as a team:
+
+| Agent | Job |
+|---|---|
+| **Reader** | Picks out facts and exact quotes from the PDFs |
+| **Writer** | Writes questions and marking guides from those facts |
+| **Harness** | Checks marks, quotes and topics before the teacher sees the paper |
+
+If the PDFs do not cover a topic, the system is designed to refuse instead of guessing.
+
+## Contributions
+
+Hannan worked on the project architecture and requirements. Faizan and Arham worked on the technical implementation.
+
+### Syed Abdul Hannan: architecture and requirements
+
+- Gathered the requirements for the exam generator
+- Chose the technologies, including LangChain and LangGraph
+- Designed the agents, the Agent Harness and the API structure
+- Planned the workflow, and how many nodes it needs
+- Designed the backup plan for AI models and embeddings
+- Defined the Supabase requirements, and worked on the database and queries
+- Set up GitHub and handled product deployment
+
+### Faizan Ahmed: agents, workflow and testing
+
+- Worked on the Agent Harness architecture
+- Built the Reader, Writer and Harness agents
+- Coded the 7 workflow nodes
+- Built the RAG system (finding PDF text and giving it to the AI)
+- Worked on Pydantic data checks and the FastAPI backend
+- Tested the project from start to end, including unit tests, agent-to-agent tests, and runs with sets of 10 and 13 PDFs
+
+### Abdul Arham: database, search and frontend
+
+- Built the Supabase database, tables and queries
+- Loaded the UIT-format data and its embeddings into the database
+- Built hybrid search (search by meaning + search by keyword)
+- Built the embedding backup (Google embeddings, then a local FastEmbed model)
+- Built the frontend
+- Built the 5 helper tools listed below
 
 ## How it works
 
@@ -13,9 +63,38 @@ PDFs -> retrieve -> Reader -> Writer -> Harness -> teacher review -> approved
            |------------------ changes requested <-------|
 ```
 
-- **Reader** pulls facts and exact quotes from the PDF text.
-- **Writer** writes the questions and rubrics from those facts.
-- **Harness** checks the paper. If it fails, the search queries are rewritten and it tries again, up to 3 times.
+**7 nodes** (steps in the workflow):
+
+| Node | What it does |
+|---|---|
+| `retrieve_node` | Finds matching text in the PDFs |
+| `reader_node` | Runs the Reader agent |
+| `writer_node` | Runs the Writer agent |
+| `harness_node` | Runs the Harness agent |
+| `rewrite_query_node` | Improves the search words and tries again, up to 3 times |
+| `refusal_node` | Stops if the topic is not found |
+| `hitl_review_node` | Waits for the teacher to approve or ask for changes |
+
+**5 helper tools** (functions the nodes use; the AI does not choose them itself):
+
+| Tool | What it does |
+|---|---|
+| `hybrid_match_chunks` | Searches the PDFs by meaning and keyword |
+| `initial_queries` | Turns the teacher's message into one search per CLO |
+| `real_quote` | Removes facts that have no real quote in the PDF |
+| `build_paper` | Adds marks, CLOs, PLOs and page numbers by code |
+| `python_checks` | Finds wrong marks, missing questions and false quotes |
+
+## Technologies
+
+| Part | Used |
+|---|---|
+| Frontend | Next.js, React, TypeScript, Tailwind CSS |
+| Backend | Python, FastAPI, Pydantic |
+| Agents | LangGraph, LangChain |
+| Database | Supabase (PostgreSQL + pgvector) |
+| AI models | Gemini, with Groq and OpenRouter as backups |
+| Embeddings | Google Gemini, with FastEmbed as a local backup |
 
 ## Quick start (already set up)
 
